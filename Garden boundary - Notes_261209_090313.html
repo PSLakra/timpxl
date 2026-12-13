@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>250ft × 5ft Hen-Proof Garden Fence — Ranchi Project Plan</title>
+<style>
+:root {
+--bg: #f4f7f5;
+--card: #ffffff;
+--primary: #1b5e20;
+--primary-light: #e8f5e9;
+--accent: #2e7d32;
+--warn-bg: #fff8e1;
+--warn-border: #ffb300;
+--text: #1f2937;
+--muted: #6b7280;
+--border: #e5e7eb;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+background: var(--bg);
+color: var(--text);
+line-height: 1.5;
+padding: 20px;
+}
+
+.container {
+max-width: 1040px;
+margin: 0 auto;
+}
+
+header {
+background: linear-gradient(135deg, #1b5e20, #2e7d32);
+color: #fff;
+padding: 24px 28px;
+border-radius: 14px;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 16px;
+margin-bottom: 20px;
+box-shadow: 0 4px 12px rgba(27, 94, 32, 0.15);
+}
+
+header h1 {
+font-size: 1.55rem;
+margin-bottom: 4px;
+}
+
+header p {
+font-size: 0.92rem;
+opacity: 0.9;
+}
+
+.print-btn {
+background: #ffffff;
+color: var(--primary);
+border: none;
+padding: 10px 16px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+font-size: 0.9rem;
+transition: background 0.2s;
+}
+
+.print-btn:hover {
+background: #f1f8e9;
+}
+
+.kpi-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+gap: 14px;
+margin-bottom: 20px;
+}
+
+.kpi {
+background: var(--card);
+padding: 16px 18px;
+border-radius: 12px;
+border: 1px solid var(--border);
+}
+
+.kpi .label {
+font-size: 0.78rem;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+color: var(--muted);
+font-weight: 600;
+}
+
+.kpi .value {
+font-size: 1.35rem;
+font-weight: 700;
+color: var(--primary);
+margin: 4px 0;
+}
+
+.kpi .sub {
+font-size: 0.82rem;
+color: var(--muted);
+}
+
+.grid-2 {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 18px;
+margin-bottom: 20px;
+}
+
+@media (max-width: 780px) {
+.grid-2 {
+grid-template-columns: 1fr;
+}
+}
+
+.card {
+background: var(--card);
+border-radius: 12px;
+padding: 20px;
+border: 1px solid var(--border);
+margin-bottom: 20px;
+}
+
+.grid-2 .card {
+margin-bottom: 0;
+}
+
+h2 {
+font-size: 1.12rem;
+color: var(--primary);
+margin-bottom: 12px;
+padding-bottom: 8px;
+border-bottom: 2px solid var(--primary-light);
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.88rem;
+}
+
+th, td {
+text-align: left;
+padding: 9px 10px;
+border-bottom: 1px solid var(--border);
+}
+
+th {
+background: #f9fafb;
+font-weight: 600;
+color: #374151;
+}
+
+tr.highlight {
+background: var(--primary-light);
+font-weight: 600;
+}
+
+.badge {
+display: inline-block;
+padding: 2px 8px;
+border-radius: 999px;
+font-size: 0.75rem;
+font-weight: 600;
+background: var(--primary-light);
+color: var(--primary);
+}
+
+.checklist {
+list-style: none;
+}
+
+.checklist li {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+padding: 8px 0;
+border-bottom: 1px dashed var(--border);
+font-size: 0.9rem;
+}
+
+.checklist li:last-child {
+border-bottom: none;
+}
+
+.checklist input[type="checkbox"] {
+margin-top: 4px;
+width: 16px;
+height: 16px;
+accent-color: var(--primary);
+cursor: pointer;
+}
+
+.checklist label {
+cursor: pointer;
+}
+
+.checked-text {
+text-decoration: line-through;
+color: var(--muted);
+}
+
+.shop-list {
+list-style: none;
+font-size: 0.9rem;
+}
+
+.shop-list li {
+padding: 8px 0;
+border-bottom: 1px solid var(--border);
+}
+
+.shop-list li:last-child {
+border-bottom: none;
+}
+
+.steps-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 14px;
+}
+
+.step-box {
+background: #f9fafb;
+border-left: 4px solid var(--accent);
+padding: 12px 14px;
+border-radius: 8px;
+font-size: 0.88rem;
+}
+
+.step-box strong {
+display: block;
+color: var(--primary);
+margin-bottom: 4px;
+font-size: 0.94rem;
+}
+
+.tip-banner {
+background: var(--warn-bg);
+border-left: 4px solid var(--warn-border);
+padding: 12px 16px;
+border-radius: 8px;
+font-size: 0.88rem;
+margin-top: 14px;
+}
+
+@media print {
+body {
+background: #fff;
+padding: 0;
+}
+.print-btn {
+display: none;
+}
+.card, .kpi {
+box-shadow: none;
+border: 1px solid #ccc;
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div>
+<h1>250 ft × 5 ft Hen-Proof Garden Fence Plan</h1>
+<p>Cheapest Temporary Setup • Ranchi Local Sourcing & DIY Installation Summary</p>
+</div>
+<button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+</header>
+
+<!-- Key Metrics -->
+<div class="kpi-grid">
+<div class="kpi">
+<div class="label">Total Perimeter Area</div>
+<div class="value">1,250 sq ft</div>
+<div class="sub">250 ft length × 5 ft height (~116 sq m)</div>
+</div>
+<div class="kpi">
+<div class="label">Best Net Choice</div>
+<div class="value">25%–35% Shade Net</div>
+<div class="sub">Or 50% Green Agro Net (50ft × 5 rolls)</div>
+</div>
+<div class="kpi">
+<div class="label">Offline Net Target</div>
+<div class="value">₹800 – ₹1,400</div>
+<div class="sub">Upper Bazar bulk rate (vs ₹2,995+ online)</div>
+</div>
+<div class="kpi">
+<div class="label">Total Offline Budget</div>
+<div class="value">₹2,700 – ₹4,450</div>
+<div class="sub">Includes net, 35 bamboo poles & rope</div>
+</div>
+</div>
+
+<!-- Cost Comparison Table -->
+<div class="card">
+<h2>1. Offline (Ranchi) vs. Online Cost Breakdown</h2>
+<table>
+<thead>
+<tr>
+<th>Item / Specification</th>
+<th>Offline Ranchi (Upper Bazar)</th>
+<th>Online Benchmark</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>25%–50% Green Agro Shade Net</strong><br><span style="color:#6b7280;font-size:0.8rem;">250 ft × 5 ft (5 rolls of 50ft or 2 rolls of 50m)</span></td>
+<td><strong>₹800 – ₹1,400</strong><br><span class="badge">₹6.60–₹12/sq m or ₹150–₹180/kg</span></td>
+<td><strong>₹2,995 – ₹4,935</strong><br><span style="color:#6b7280;font-size:0.8rem;">Lowest: 5 × ₹599 (Amazon.in)</span></td>
+<td>Ask for 25% or 35% density first for lowest wind drag & price.</td>
+</tr>
+<tr>
+<td><strong>1-inch (25 mm) HDPE Mesh</strong> <em>(Alternative)</em><br><span style="color:#6b7280;font-size:0.8rem;">250 ft × 5 ft square/hex poultry mesh</span></td>
+<td><strong>₹2,500 – ₹5,000</strong><br><span style="color:#6b7280;font-size:0.8rem;">₹2–₹4/sq ft or ₹200–₹250/kg</span></td>
+<td><strong>₹6,300 – ₹9,600+</strong><br><span style="color:#6b7280;font-size:0.8rem;">IndiaMART / Amazon / Ubuy</span></td>
+<td>Stronger vs. stray dogs, but 2–3× pricier than shade net.</td>
+</tr>
+<tr>
+<td><strong>Bamboo Poles (35 Total)</strong><br><span style="color:#6b7280;font-size:0.8rem;">32 perimeter (every 8 ft) + 3 for DIY gate</span></td>
+<td><strong>₹1,750 – ₹2,750</strong><br><span style="color:#6b7280;font-size:0.8rem;">~₹50–₹80 per pole locally</span></td>
+<td><em>Buy locally</em></td>
+<td>6.5–7 ft tall; hammer 1.5–2 ft deep into soil.</td>
+</tr>
+<tr>
+<td><strong>Nylon Rope / Twine & Tube Strips</strong><br><span style="color:#6b7280;font-size:0.8rem;">~550 ft rope for 2 horizontal lines + lacing</span></td>
+<td><strong>₹150 – ₹300</strong></td>
+<td><strong>₹200 – ₹400</strong></td>
+<td>Avoid thin zip ties; nylon rope/bicycle tube strips won't slice net.</td>
+</tr>
+<tr class="highlight">
+<td><strong>TOTAL PROJECT COST (With Shade Net)</strong></td>
+<td><strong>₹2,700 – ₹4,450</strong></td>
+<td><strong>₹4,895 – ₹8,085</strong></td>
+<td><strong>Save ₹2,200+ buying in Upper Bazar</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- Checklist + Ranchi Shops -->
+<div class="grid-2">
+<div class="card">
+<h2>2. Interactive Shopping Checklist</h2>
+<ul class="checklist" id="checklist">
+<li>
+<input type="checkbox" id="c1" />
+<label for="c1"><strong>Green Agro Shade Net (5 ft height):</strong> Buy <strong>5 rolls of 50 ft</strong> (250 ft) OR <strong>2 rolls of 50 meters</strong> (~328 ft) in 25%, 35%, or 50% density.</label>
+</li>
+<li>
+<input type="checkbox" id="c2" />
+<label for="c2"><strong>32 Perimeter Bamboo Poles:</strong> 6.5–7 ft long, spaced every 8 ft around the 250 ft boundary.</label>
+</li>
+<li>
+<input type="checkbox" id="c3" />
