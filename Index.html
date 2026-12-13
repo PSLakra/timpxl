@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NQ Open — Monitor Setup</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --bg: #12151C;
+    --panel: #1A1F2B;
+    --line: #2A3140;
+    --text: #EDEFF3;
+    --muted: #8B93A3;
+    --amber: #E8A94D;
+    --blue: #5B8DBE;
+    --amber-dim: rgba(232,169,77,0.12);
+    --blue-dim: rgba(91,141,190,0.12);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    padding: 32px 20px 60px;
+    line-height: 1.5;
+  }
+
+  .wrap{ max-width: 980px; margin: 0 auto; }
+
+  header{ margin-bottom: 34px; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h1{
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  h1 span{ color: var(--amber); }
+  .sub{
+    color: var(--muted);
+    font-size: 14.5px;
+    margin-top: 6px;
+    max-width: 560px;
+  }
+
+  /* DESK DIAGRAM */
+  .desk{
+    display:flex;
+    gap: 18px;
+    align-items: flex-end;
+    margin: 40px 0 8px;
+    padding: 28px 24px 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.02) 100%);
+    border-radius: 14px;
+  }
+
+  .monitor{
+    flex: 1;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .screen{
+    border-radius: 8px;
+    border: 2px solid var(--line);
+    background: var(--panel);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .m1 .screen{ border-color: var(--amber); box-shadow: 0 0 0 1px rgba(232,169,77,0.15), 0 20px 40px -20px rgba(232,169,77,0.25); }
+  .m2 .screen{ border-color: var(--blue); box-shadow: 0 0 0 1px rgba(91,141,190,0.15), 0 20px 40px -20px rgba(91,141,190,0.25); }
+
+  .m1 .screen{ aspect-ratio: 16/9; }
+  .m2 .screen{ aspect-ratio: 16/9; display:flex; flex-direction:column; }
+
+  .chart-fill{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap: 4px;
+    position:relative;
+  }
+  .chart-fill.top{ border-bottom: 2px dashed var(--line); }
+
+  .chart-label{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+  }
+  .m1 .chart-label{ font-size: 30px; color: var(--amber); }
+  .chart-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* fake candlesticks background */
+  .candles{
+    position:absolute; inset:0;
+    display:flex; align-items:flex-end; justify-content:space-evenly;
+    padding: 10px 8px;
+    opacity: 0.35;
+    pointer-events:none;
+  }
+  .candles span{
+    width: 4px;
+    border-radius: 2px;
+    background: var(--muted);
+  }
+
+  .stand{
+    width: 40%;
+    height: 14px;
+    background: var(--line);
+    margin: 0 auto;
+    border-radius: 0 0 4px 4px;
+  }
+  .base{
+    width: 65%;
+    height: 6px;
+    background: var(--line);
+    margin: 0 auto;
+    border-radius: 3px;
+    opacity: 0.6;
+  }
+
+  .m-caption{
+    text-align:center;
+    margin-top: 14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .m1 .m-caption{ color: var(--amber); }
+  .m2 .m-caption{ color: var(--blue); }
+
+  /* SPEC CARDS */
+  .specs{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card.amber{ border-top: 3px solid var(--amber); }
+  .card.blue{ border-top: 3px solid var(--blue); }
+
+  .card h3{
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .card h3 b{ color: var(--text); }
+
+  .spec-row{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  .spec-row:last-child{ border-bottom:none; }
+  .spec-key{ color: var(--muted); }
+  .spec-val{ color: var(--text); font-weight: 500; }
+
+  /* WHY SECTION */
+  .why{
+    margin-top: 36px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 24px;
+  }
+  .why h3{
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .why-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
+  }
+  .why-item{ display:flex; gap:10px; }
+  .dot{
+    width: 7px; height: 7px; border-radius: 50%;
+    margin-top: 7px; flex-shrink:0;
+  }
+  .dot.a{ background: var(--amber); }
+  .dot.b{ background: var(--blue); }
+  .why-item p{ font-size: 13.5px; color: var(--muted); }
+  .why-item p b{ color: var(--text); font-weight: 600; }
+
+  footer{
+    margin-top: 28px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align:center;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 720px){
+    .desk{ flex-direction: column; }
+    .specs, .why-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">NQ Open · First 30 Minutes</div>
+    <h1>Two-monitor setup for <span>30s / 1m / 5m</span></h1>
+    <div class="sub">One primary decision chart, one context split. No DOM, no tape, no internals — just the three timeframes, sized by how often you actually need to look at them.</div>
+  </header>
+
+  <!-- DESK DIAGRAM -->
+  <div class="desk">
+    <div class="monitor m1">
+      <div class="screen">
+        <div class="chart-fill">
+          <div class="candles">
+            <span style="height:40%"></span><span style="height:65%"></span><span style="height:30%"></span><span style="height:80%"></span><span style="height:50%"></span><span style="height:70%"></span><span style="height:35%"></span><span style="height:60%"></span><span style="height:45%"></span><span style="height:75%"></span><span style="height:55%"></span><span style="height:40%"></span>
+          </div>
+          <div class="chart-label">1M</div>
+          <div class="chart-tag">Primary — full screen</div>
+        </div>
+      </div>
+      <div class="stand"></div>
+      <div class="base"></div>
+      <div class="m-caption">Monitor 1</div>
+    </div>
+
+    <div class="monitor m2">
+      <div class="screen">
+        <div class="chart-fill top">
+          <div class="candles">
+            <span style="height:50%"></span><span style="height:30%"></span><span style="height:70%"></span><span style="height:40%"></span><span style="height:60%"></span><span style="height:35%"></span><span style="height:55%"></span><span style="height:45%"></span>
+          </div>
+          <div class="chart-label" style="font-size:20px">30s</div>
+          <div class="chart-tag">Entry timing only</div>
+        </div>
+        <div class="chart-fill">
+          <div class="candles">
+            <span style="height:60%"></span><span style="height:55%"></span><span style="height:65%"></span><span style="height:50%"></span><span style="height:70%"></span><span style="height:45%"></span>
+          </div>
+          <div class="chart-label" style="font-size:20px">5M</div>
+          <div class="chart-tag">Trend filter</div>
+        </div>
+      </div>
+      <div class="stand"></div>
+      <div class="base"></div>
+      <div class="m-caption">Monitor 2</div>
+    </div>
+  </div>
+
+  <!-- SPECS -->
+  <div class="specs">
+    <div class="card amber">
+      <h3>Monitor 1 — <b>1m chart</b></h3>
+      <div class="spec-row"><span class="spec-key">Size</span><span class="spec-val">27"</span></div>
+      <div class="spec-row"><span class="spec-key">Resolution</span><span class="spec-val">2560×1440 (1440p)</span></div>
+      <div class="spec-row"><span class="spec-key">Panel</span><span class="spec-val">IPS</span></div>
+      <div class="spec-row"><span class="spec-key">Refresh rate</span><span class="spec-val">144Hz+</span></div>
+      <div class="spec-row"><span class="spec-key">Position</span><span class="spec-val">Dead center, eye level</span></div>
+    </div>
+    <div class="card blue">
+      <h3>Monitor 2 — <b>30s + 5m split</b></h3>
+      <div class="spec-row"><span class="spec-key">Size</span><span class="spec-val">27"–32"</span></div>
+      <div class="spec-row"><span class="spec-key">Resolution</span><span class="spec-val">1440p or 4K (32")</span></div>
+      <div class="spec-row"><span class="spec-key">Panel</span><span class="spec-val">IPS</span></div>
+      <div class="spec-row"><span class="spec-key">Refresh rate</span><span class="spec-val">100Hz+</span></div>
+      <div class="spec-row"><span class="spec-key">Position</span><span class="spec-val">Dominant-hand side, ~15–20° angled in</span></div>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <div class="why">
+    <h3>Why this arrangement</h3>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="dot a"></div>
+        <p><b>1m is the primary chart</b> — best signal-to-noise ratio for NQ's open. 30s alone is too whippy (spread/wick noise), 5m alone is too slow to catch the initial range break.</p>
+      </div>
+      <div class="why-item">
+        <div class="dot b"></div>
+        <p><b>30s is entry timing only</b> — used to fine-tune a trigger the 1m already gave, never a standalone signal on its own.</p>
+      </div>
+      <div class="why-item">
+        <div class="dot a"></div>
+        <p><b>144Hz on Monitor 1</b> — during the open's high tick rate, 60Hz can visibly stutter on fast-updating candles. Smoothness matters most on the chart you act off.</p>
+      </div>
+      <div class="why-item">
+        <div class="dot b"></div>
+        <p><b>5m is the trend filter</b> — keeps you from scalping against the larger move. Checked less often, so it sits secondary on Monitor 2.</p>
+      </div>
+      <div class="why-item">
+        <div class="dot a"></div>
+        <p><b>1440p minimum, both screens</b> — 1080p blurs fine candle and wick detail that matters at 30s/1m resolution.</p>
+      </div>
+      <div class="why-item">
+        <div class="dot b"></div>
+        <p><b>IPS panels</b> — accurate color and contrast even when Monitor 2 sits at an angle off your center line.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>NQ OPEN · 09:30–10:00 ET · 30S / 1M / 5M ONLY</footer>
+
+</div>
+</body>
+</html>
